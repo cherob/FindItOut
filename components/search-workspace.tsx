@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import useSWR from 'swr'
 import { authClient } from '@/lib/auth-client'
-import { ArrowRight, BookOpen, Braces, CircleHelp, Code2, Compass, Globe2, Layers3, LockKeyhole, MessageSquareText, Plus, Search, Sparkles, UsersRound } from 'lucide-react'
+import { ArrowRight, BookOpen, Braces, Code2, Compass, Globe2, Layers3, LockKeyhole, MessageSquareText, Plus, Search, UsersRound } from 'lucide-react'
 
 type SearchResult = { id: string; question: string; answer: string; shareId: string | null }
 const prompts = [
@@ -49,16 +49,15 @@ export function SearchWorkspace() {
   function reset() { setQuery(''); setSelected(null); setMessage('') }
 
   return <div className="app-shell">
-    <aside className="sidebar" aria-label="Workspace navigation">
-      <a className="brand" href="/" aria-label="FindItOut home"><span className="brand-mark"><Search size={19} strokeWidth={3} /></span><span>finditout<span className="brand-dot">.</span></span></a>
-      <div className="workspace-label">YOUR WORKSPACE</div>
-      <button className="new-search" onClick={reset}><Plus size={17} /> New search</button>
-      <div className="nav-section"><div className="section-label">DISCOVER</div><div className="nav-active"><Compass size={17} /> Explore</div><div className="nav-muted"><MessageSquareText size={17} /> Your searches</div>{session?.user && <div className="history-list">{historyError ? <p>Unable to load history.</p> : history?.length ? history.map(item => <button key={item.id} onClick={() => { setSelected(item); setQuery(item.question); setMessage('') }}>{item.question}</button>) : <p>Your questions will appear here.</p>}</div>}</div>
-      <div className="sidebar-bottom"><div className="sidebar-note"><div className="sidebar-note-icon"><Sparkles size={17} /></div><strong>Better answers, together.</strong><p>Find the answers you need and share what you learn.</p></div><div className="sidebar-footer"><CircleHelp size={16} /> Built for curious minds <span>↗</span></div></div>
-    </aside>
     <main className="main-content">
-      <header className="topbar"><span className="breadcrumb"><span>Workspace</span><span className="crumb-divider">/</span> Explore</span><div className="top-actions">{sessionPending ? <span>Loading…</span> : session?.user ? <><span className="account-name">{session.user.name}</span><button className="text-button" onClick={async () => { await authClient.signOut(); reset(); mutate(undefined, false) }}>Sign out</button></> : <Link className="sign-in-link" href="/sign-in">Sign in</Link>}</div></header>
-      <section className="search-section">
+      <header className="topbar"><a className="brand" href="/" aria-label="FindItOut home"><span className="brand-mark"><Search size={19} strokeWidth={3} /></span><span>finditout<span className="brand-dot">.</span></span></a><div className="top-actions">{sessionPending ? <span>Loading…</span> : session?.user ? <><span className="account-name">{session.user.name}</span><button className="text-button" onClick={async () => { await authClient.signOut(); reset(); mutate(undefined, false) }}>Sign out</button></> : <Link className="sign-in-link" href="/sign-in">Sign in</Link>}</div></header>
+      <nav className="workspace-panels" aria-label="Workspace navigation">
+        <a className="workspace-panel workspace-panel-active" href="#explore" aria-current="page"><Compass size={17} /> Explore</a>
+        <details className="history-panel"><summary className="workspace-panel"><MessageSquareText size={17} /> Your searches</summary><div className="history-list">{!session?.user ? <p><Link className="inline-link" href="/sign-in">Sign in</Link> to see your searches.</p> : historyError ? <p>Unable to load history.</p> : history?.length ? history.map(item => <button key={item.id} onClick={() => { setSelected(item); setQuery(item.question); setMessage('') }}>{item.question}</button>) : <p>Your questions will appear here.</p>}</div></details>
+        <div className="workspace-panel workspace-panel-muted"><UsersRound size={17} /> Shared with you <span>Soon</span></div>
+        <button className="workspace-panel workspace-panel-new" onClick={reset}><Plus size={17} /> New search</button>
+      </nav>
+      <section className="search-section" id="explore">
         <div className="intro"><div className="eyebrow"><span className="eyebrow-dot" /> YOUR DEVELOPER SEARCH WORKSPACE</div><h1>Curiosity, meet<br /><span>clarity.</span></h1><p>From quick questions to deep dives, find the answers<br className="desktop-break" /> that help you build what&apos;s next.</p></div>
         <form className="search-box" onSubmit={search}><label className="sr-only" htmlFor="search-query">Ask a developer question</label><textarea id="search-query" placeholder="What do you want to find out?" maxLength={4000} value={query} onChange={e => setQuery(e.target.value)} /><div className="search-box-bottom"><div className="search-mode"><Globe2 size={16} /> AI answers</div><button className="submit-button" disabled={!session?.user || !query.trim() || pending} aria-label="Ask question"><ArrowRight size={20} /></button></div></form>
         <div className="search-hint"><LockKeyhole size={13} /> {session?.user ? 'Answers are saved to your account. AI can make mistakes.' : <span><Link className="inline-link" href="/sign-in">Sign in</Link> to ask questions and save your answers.</span>}</div>
