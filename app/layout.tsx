@@ -7,7 +7,7 @@ const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
   title: 'FindItOut — Search, build, understand',
-  description: 'A developer search workspace for finding answers and building together.',
+  description: 'Ask developer questions, save AI-generated answers, and share what you learn.',
 }
 export const viewport: Viewport = { themeColor: '#f8f9fb' }
 
