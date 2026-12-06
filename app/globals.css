@@ -83,6 +83,9 @@ h1 span { color: var(--brand); }
 .feature-list strong { font-size: 12px; }
 .footer { max-width: 1100px; margin: auto; padding: 20px 60px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
 .top-actions { display: flex; align-items: center; gap: 18px; font-size: 13px; }
+.admin-entry { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--muted); opacity: .55; transition: opacity .2s, color .2s, border-color .2s; }
+.admin-entry:hover, .admin-entry:focus-visible { opacity: 1; color: var(--brand); border-color: var(--brand); }
+.admin-entry:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .sign-in-link, .auth-submit { display: inline-flex; align-items: center; justify-content: center; background: var(--brand); color: var(--surface); border: 0; border-radius: 8px; padding: 11px 17px; font-size: 13px; font-weight: 650; }
 .text-button, .inline-link { border: 0; background: transparent; padding: 0; color: var(--brand); font: inherit; font-weight: 650; text-decoration: underline; }
 .submit-button:not(:disabled) { opacity: 1; }
